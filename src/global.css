@@ -1,14 +1,21 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap");
 @import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Fira Code", ui-monospace, monospace;
+}
 
 /*
  * Theming
  * -------
  * Tailwind v4 emits its palette as CSS variables (`--color-slate-950`, …) that
  * the utilities reference via `var(...)`. Rather than rewrite every class, we
- * remap those variables per theme. Dark is the default (current values); the
- * light theme below inverts the slate scale and re-tints the accent colours so
- * the existing `bg-slate-*` / `text-*` utilities stay readable on a light
- * background.
+ * remap those variables per theme. The dark theme follows the Mercury Editor
+ * palette (neutral grays: gray-900 background, gray-800 surfaces, gray-700
+ * borders); the light theme below inverts the slate scale and re-tints the
+ * accent colours so the existing `bg-slate-*` / `text-*` utilities stay
+ * readable on a light background.
  *
  * These rules are intentionally unlayered: unlayered declarations outrank
  * Tailwind's `@layer theme`, so the overrides win without `!important`.
@@ -18,15 +25,27 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
 
+  /* Slate scale remapped to the Mercury Editor gray palette. */
+  --color-slate-100: #f3f4f6;
+  --color-slate-200: #e5e7eb;
+  --color-slate-300: #d1d5db;
+  --color-slate-400: #9ca3af;
+  --color-slate-500: #6b7280;
+  --color-slate-600: #4b5563;
+  --color-slate-700: #374151;
+  --color-slate-800: #1f2937;
+  --color-slate-900: #1f2937;
+  --color-slate-950: #111827;
+
   --md-link: #60a5fa;
-  --md-code-bg: rgba(148, 163, 184, 0.2);
+  --md-code-bg: rgba(156, 163, 175, 0.2);
   --md-code-fg: inherit;
-  --md-pre-bg: #0f172a;
-  --md-pre-border: #1e293b;
-  --md-quote-border: #475569;
-  --md-quote-fg: #cbd5e1;
-  --md-table-border: #334155;
-  --md-th-bg: #1e293b;
+  --md-pre-bg: #1f2937;
+  --md-pre-border: #374151;
+  --md-quote-border: #4b5563;
+  --md-quote-fg: #d1d5db;
+  --md-table-border: #374151;
+  --md-th-bg: #1f2937;
 }
 
 :root[data-theme="light"] {
@@ -96,6 +115,9 @@
 body {
   background-color: var(--color-slate-950);
   color: var(--color-slate-100);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 .markdown {

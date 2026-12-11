@@ -209,9 +209,21 @@ export default function RAGPage() {
             placeholder={"資料1\n\n資料2"}
           />
         </div>
+        {!apiKey && (
+          <p className="text-sm text-yellow-400">
+            API キーが未設定です。
+            <Link to="/settings" className="underline hover:text-yellow-300">
+              設定
+            </Link>
+            から登録してください。
+          </p>
+        )}
         <button
           onClick={loading ? handleStop : handleRun}
-          disabled={guardChecking || (!loading && (!query.trim() || !docs.trim()))}
+          disabled={
+            guardChecking ||
+            (!loading && (!apiKey || !query.trim() || !docs.trim()))
+          }
           className={`flex items-center gap-2 px-4 py-2 rounded text-white disabled:bg-slate-700 disabled:cursor-not-allowed ${
             loading ? "bg-red-600 hover:bg-red-700" : "bg-blue-600 hover:bg-blue-700"
           }`}

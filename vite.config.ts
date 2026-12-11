@@ -18,8 +18,8 @@ export default defineConfig({
         description:
           "Sarashina を自分の API キーで使う、国産 LLM の PWA クライアント",
         lang: "ja",
-        theme_color: "#020617",
-        background_color: "#020617",
+        theme_color: "#111827",
+        background_color: "#111827",
         display: "standalone",
         start_url: ".",
         scope: ".",

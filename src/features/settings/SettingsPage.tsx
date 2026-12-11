@@ -17,6 +17,8 @@ export default function SettingsPage() {
     theme,
     guardInput,
     guardOutput,
+    pricePerMillion,
+    budgetYen,
     setApiKey,
     setModel,
     setSystemPrompt,
@@ -24,7 +26,11 @@ export default function SettingsPage() {
     setTheme,
     setGuardInput,
     setGuardOutput,
+    setPricePerMillion,
+    setBudgetYen,
   } = useSettingsStore()
+
+  const pricedModels = ["sarashina3-mini", "sarashina3-nano"]
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100">
@@ -177,6 +183,53 @@ export default function SettingsPage() {
                   </span>
                 </span>
               </label>
+            </div>
+          </div>
+
+          <div>
+            <h2 className="text-lg font-semibold mb-2">トークン料金の推定</h2>
+            <p className="text-sm text-slate-400 mb-4">
+              チャット画面で入力・会話累計のトークン数と料金をリアルタイムに推定します。単価は円／100万トークンで入力してください（0の場合は料金を表示しません）。
+            </p>
+            <div className="space-y-3">
+              {pricedModels.map((m) => (
+                <div key={m}>
+                  <label className="block text-xs text-slate-400 mb-1">
+                    {m}（円／100万トークン）
+                  </label>
+                  <input
+                    type="number"
+                    min={0}
+                    step="any"
+                    value={pricePerMillion[m] ?? 0}
+                    onChange={(e) => {
+                      const v = Number(e.target.value)
+                      setPricePerMillion(m, Number.isFinite(v) && v >= 0 ? v : 0)
+                    }}
+                    className="w-full bg-slate-900 border border-slate-700 rounded-lg p-3 text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  />
+                </div>
+              ))}
+              <div>
+                <label className="block text-xs text-slate-400 mb-1">
+                  予算（円、0で警告なし）
+                </label>
+                <input
+                  type="number"
+                  min={0}
+                  step="any"
+                  value={budgetYen}
+                  onChange={(e) => {
+                    const v = Number(e.target.value)
+                    setBudgetYen(Number.isFinite(v) && v >= 0 ? v : 0)
+                  }}
+                  placeholder="例: 1000"
+                  className="w-full bg-slate-900 border border-slate-700 rounded-lg p-3 text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                />
+                <p className="text-xs text-slate-500 mt-1">
+                  会話累計の推定料金（下書き分を含む見込み額）が予算の8割を超えると注意表示、超過すると警告表示します。
+                </p>
+              </div>
             </div>
           </div>
         </div>

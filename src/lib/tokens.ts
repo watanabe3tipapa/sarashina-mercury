@@ -12,6 +12,16 @@ export function estimateCost(tokens: number, yenPerMillion: number): number {
   return (tokens / 1_000_000) * yenPerMillion
 }
 
+export function formatYen(yen: number): string {
+  if (!Number.isFinite(yen)) return "¥0"
+  const abs = Math.abs(yen)
+  const decimals = abs === 0 ? 0 : abs < 1 ? 3 : abs < 100 ? 2 : 0
+  return `¥${yen.toLocaleString("ja-JP", {
+    minimumFractionDigits: decimals,
+    maximumFractionDigits: decimals,
+  })}`
+}
+
 export const DEFAULT_PRICES_YEN_PER_MILLION: Record<string, number> = {
   "sarashina3-mini": 0,
   "sarashina3-nano": 0,

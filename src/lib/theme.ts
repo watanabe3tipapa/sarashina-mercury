@@ -19,7 +19,7 @@ export function applyTheme(preference: ThemePreference): ResolvedTheme {
     root.dataset.theme = resolved
     root.style.colorScheme = resolved
     const meta = document.querySelector('meta[name="theme-color"]')
-    meta?.setAttribute("content", resolved === "light" ? "#f8fafc" : "#020617")
+    meta?.setAttribute("content", resolved === "light" ? "#f8fafc" : "#111827")
   }
   return resolved
 }

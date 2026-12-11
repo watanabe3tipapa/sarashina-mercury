@@ -13,7 +13,7 @@ sarashina-mercury is a PWA that lets you use SB Intuitions' Japanese large langu
 
 [日本語](README.md) | [English](README_en.md)
 
-**Quick links:** [Live site](https://watanabe3tipapa.github.io/sarashina-mercury/) · [Open the app](https://watanabe3tipapa.github.io/sarashina-mercury/app/) · [UX/UI guide](https://watanabe3tipapa.github.io/sarashina-mercury/guide.html) · [Implementation plan](./IMPLEMENTATION_PLAN.md) · [Issues](https://github.com/watanabe3tipapa/sarashina-mercury/issues)
+**Quick links:** [Live site](https://watanabe3tipapa.github.io/sarashina-mercury/) · [Open the app](https://watanabe3tipapa.github.io/sarashina-mercury/app/) · [UX/UI guide](https://watanabe3tipapa.github.io/sarashina-mercury/guide.html) · [Issues](https://github.com/watanabe3tipapa/sarashina-mercury/issues)
 
 ## Concept
 
@@ -234,7 +234,7 @@ worker/                            # Cloudflare Worker proxy for CORS
 
 ### v0.1.4 (planned)
 
-- [ ] Real-time token / cost estimation
+- [x] Real-time token / cost estimation (with configurable unit prices and budget)
 - [ ] Custom domain / Japan-pinned proxy for CORS stability
 
 ### v0.1.2 (released)
@@ -267,8 +267,7 @@ worker/                            # Cloudflare Worker proxy for CORS
 ## Documentation
 
 1. [UX/UI guide](https://watanabe3tipapa.github.io/sarashina-mercury/guide.html) — model selection, UI patterns per endpoint, design tokens, and an adoption workflow (source: [`sarashina_api_uxui_guide.html`](./sarashina_api_uxui_guide.html))
-2. [IMPLEMENTATION_PLAN.md](./IMPLEMENTATION_PLAN.md) — the MVP plan
-3. [Live site](https://watanabe3tipapa.github.io/sarashina-mercury/) — landing page and app
+2. [Live site](https://watanabe3tipapa.github.io/sarashina-mercury/) — landing page and app
 
 ## Contributing
 

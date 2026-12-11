@@ -20,7 +20,7 @@ function mockMatchMedia(matches: boolean) {
 
 describe('theme', () => {
   beforeEach(() => {
-    document.head.innerHTML = '<meta name="theme-color" content="#020617" />'
+    document.head.innerHTML = '<meta name="theme-color" content="#111827" />'
     delete document.documentElement.dataset.theme
   })
 

@@ -10,6 +10,7 @@ import {
   type GuardResult,
 } from "@/lib/api/sarashina"
 import GuardNotice from "@/components/GuardNotice"
+import { estimateTokens, estimateCost, formatYen } from "@/lib/tokens"
 import ReactMarkdown from "react-markdown"
 import remarkGfm from "remark-gfm"
 import {
@@ -27,8 +28,15 @@ import {
 const EMPTY_MESSAGES: StoredMessage[] = []
 
 export default function ChatPage() {
-  const { apiKey, model, systemPrompt, guardInput, guardOutput } =
-    useSettingsStore()
+  const {
+    apiKey,
+    model,
+    systemPrompt,
+    guardInput,
+    guardOutput,
+    pricePerMillion,
+    budgetYen,
+  } = useSettingsStore()
   const {
     conversations,
     currentId,
@@ -57,6 +65,20 @@ export default function ChatPage() {
 
   const current = conversations.find((c) => c.id === currentId)
   const messages = current ? current.messages : EMPTY_MESSAGES
+
+  const unitPrice = pricePerMillion[model] ?? 0
+  const draftTokens = estimateTokens(input)
+  const draftCost = estimateCost(draftTokens, unitPrice)
+  const systemTokens = systemPrompt.trim() ? estimateTokens(systemPrompt) : 0
+  const conversationTokens =
+    systemTokens +
+    messages.reduce((sum, m) => sum + estimateTokens(m.content), 0)
+  const conversationCost = estimateCost(conversationTokens, unitPrice)
+  const projectedCost = conversationCost + draftCost
+  const overBudget = budgetYen > 0 && projectedCost > budgetYen
+  const nearBudget =
+    budgetYen > 0 && !overBudget && projectedCost >= budgetYen * 0.8
+  const showEstimate = input.trim().length > 0 || messages.length > 0
 
   const [guardedConversationId, setGuardedConversationId] = useState(currentId)
   if (guardedConversationId !== currentId) {
@@ -410,6 +432,38 @@ export default function ChatPage() {
               </button>
             )}
           </div>
+          {showEstimate && (
+            <div className="max-w-4xl mx-auto mt-2 text-xs text-slate-400 space-y-1">
+              <p>
+                推定: 入力 約{draftTokens.toLocaleString()} tokens
+                {unitPrice > 0 ? `（約${formatYen(draftCost)}）` : ""} / 会話累計 約
+                {conversationTokens.toLocaleString()} tokens
+                {unitPrice > 0 ? `・約${formatYen(conversationCost)}` : ""}
+                {unitPrice === 0 && (
+                  <span className="text-slate-500">
+                    {" "}
+                    ※単価未設定のため料金は表示されません（設定で単価を入力）
+                  </span>
+                )}
+              </p>
+              {budgetYen > 0 && unitPrice > 0 && (
+                <p
+                  className={
+                    overBudget
+                      ? "text-red-400"
+                      : nearBudget
+                        ? "text-yellow-400"
+                        : undefined
+                  }
+                >
+                  予算 {formatYen(budgetYen)} まで残り約
+                  {formatYen(Math.max(0, budgetYen - projectedCost))}
+                  {overBudget && "（推定で予算を超過しています）"}
+                  {!overBudget && nearBudget && "（予算の8割を超えています）"}
+                </p>
+              )}
+            </div>
+          )}
         </div>
       </div>
     </div>
