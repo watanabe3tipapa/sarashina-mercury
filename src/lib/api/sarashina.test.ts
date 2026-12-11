@@ -133,6 +133,23 @@ describe('streamChat', () => {
   })
 })
 
+describe('network failures', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals()
+    vi.restoreAllMocks()
+  })
+
+  it('maps fetch TypeError (Load failed / Failed to fetch) to a guidance message', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockRejectedValue(new TypeError('Load failed'))
+    )
+
+    await expect(guard('key', 'hello')).rejects.toThrow('ネットワークエラー')
+    await expect(guard('key', 'hello')).rejects.toThrow('CORS')
+  })
+})
+
 describe('isAbortError', () => {
   it('detects abort errors', () => {
     expect(isAbortError(new DOMException('x', 'AbortError'))).toBe(true)

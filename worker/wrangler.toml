@@ -8,7 +8,8 @@ compatibility_date = "2026-01-01"
 mode = "smart"
 
 
-# Restrict to your PWA origin in production, e.g. "https://your-app.pages.dev".
-# "*" allows any origin (API key is still supplied per-request by the browser).
+# Restrict to the deployed PWA origin (GitHub Pages). The API key is still
+# supplied per-request by the browser; "*" would allow any origin to use
+# this proxy as a relay.
 [vars]
-ALLOWED_ORIGIN = "*"
+ALLOWED_ORIGIN = "https://watanabe3tipapa.github.io"

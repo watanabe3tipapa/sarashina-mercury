@@ -106,15 +106,30 @@ async function postJSON(
 ): Promise<Response> {
   let last: Response | undefined
   for (let attempt = 0; attempt <= MAX_RETRIES; attempt++) {
-    const res = await fetch(`${SARASHINA_API_BASE}${path}`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${apiKey}`,
-      },
-      body: JSON.stringify(body),
-      signal,
-    })
+    let res: Response
+    try {
+      res = await fetch(`${SARASHINA_API_BASE}${path}`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${apiKey}`,
+        },
+        body: JSON.stringify(body),
+        signal,
+      })
+    } catch (e) {
+      if (isAbortError(e) || signal?.aborted) throw e
+      // fetch rejects with a bare TypeError ("Load failed" on Safari,
+      // "Failed to fetch" elsewhere) when the request never gets a response:
+      // offline/DNS failure, or a CORS block — e.g. a production build whose
+      // VITE_SARASHINA_API_BASE (Worker proxy) was never configured, so the
+      // browser calls the API directly and the API sends no CORS headers.
+      throw new Error(
+        "ネットワークエラー: APIに接続できませんでした。通信環境をご確認ください。" +
+          "本番環境で発生する場合はプロキシ（Cloudflare Worker）未設定による " +
+          "CORSブロックの可能性があります（VITE_SARASHINA_API_BASE をご確認ください）。"
+      )
+    }
     if (res.ok) return res
     last = res
     if (!RETRY_STATUSES.has(res.status) || attempt === MAX_RETRIES) break
